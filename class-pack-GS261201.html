@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="v4">
-<meta name="updated" content="2026.11.30 17:27">
+<meta name="version" content="v5">
+<meta name="updated" content="2026.11.30 17:36">
 <title>패킹 운영</title>
 <link rel="apple-touch-icon" href="app-icon.png"><link rel="icon" href="app-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -167,7 +167,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <div class="alert">
 <h3>⚠️ 패킹 전에 해결할 것</h3>
 <p><b>1. 발주</b> — 쿠키틀 ✅ 32 · 산타카드 ✅ · 초코펜 ✅ (<b>12/2 패킹 당일 도착</b> → 도착 후 박싱) · 버터 · 계란 · 박력분 · 슈가파우더 미주문 → 12/1 밤까지<br>
-<b>2. 버터</b> — 100g 1개 그대로 보낼지, 55g으로 소분할지 결정<br>
+<b>2. 버터</b> — 10g 포션 × 6개 (11/30 결정) · 186개 필요 → 100개입 × 2 주문<br>
 <b>3. 계란 배송</b> — 생계란 1개 · 깨짐 방지 포장(계란 보호 트레이/에그팩) 필요<br>
 <b>4. 아이스팩 2개 부족</b> — 60개 − 찹쌀떡 31개 = 29개 (계산상) · 실제 재고 확인<br>
 <b>5. 선생님 확인</b> — 에어프라이어 온도·시간 · 레시피 2번(노른자만?)·7번 누락<br>
@@ -190,7 +190,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <div class="bh"><span class="n">03</span><h2>진행 현황</h2></div>
 <div class="dash">
 <div class="d"><div class="k">재료 발주</div><div class="v" style="color:var(--warn)">미주문</div><div class="u">쿠키틀 입고 · 나머지 12/1까지 주문</div></div>
-<div class="d"><div class="k">버터</div><div class="v" style="color:var(--warn)">결정</div><div class="u">100g 그대로 / 55g 소분</div></div>
+<div class="d"><div class="k">버터</div><div class="v" style="color:var(--warn)">주문 전</div><div class="u">포션 10g × 6 · 186개 필요</div></div>
 <div class="d"><div class="k">포장재</div><div class="v" style="color:var(--warn)">확인</div><div class="u">보냉박스 · 계란 보호 · 밀봉팩 · 종이봉투</div></div>
 <div class="d"><div class="k">레시피카드</div><div class="v" style="color:var(--warn)">제작 전</div><div class="u">선생님 레시피 확인 후</div></div>
 </div>
@@ -205,6 +205,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <tr><td class="l">보관</td><td><b>냉장 키트</b></td><td class="l">아이스팩 1 + 보냉 포장 (버터 · 계란)</td></tr>
 <tr><td class="l">포장 방식</td><td>종이봉투 + 아이스팩 묶음</td><td class="l">찹쌀떡과 같은 방식 · 가루는 밀봉팩</td></tr>
 <tr><td class="l">박력분</td><td><b>1팩 110g</b></td><td class="l">반죽 100g + 덧가루 10g · 찹쌀떡 전분과 같은 방식 (변경 가능)</td></tr>
+<tr><td class="l">버터</td><td><b>포션 10g × 6개</b></td><td class="l">60g 보내고 55g 사용 (11/30 결정)</td></tr>
 <tr><td class="l">계란</td><td>1개 통째</td><td class="l">노른자만 사용 · 분리는 수강생이</td></tr>
 </tbody></table></div>
 </section>
@@ -212,7 +213,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <div class="panel" id="tR"><p class="note" style="margin-top:14px">아래 문구가 <b>레시피카드</b>에 들어갑니다. 만드는 법은 선생님 레시피 확인 후 채웁니다.</p><div class="cbx"><div class="cbh"><h3>키트 구성품</h3><button class="cbtn" data-c="c_ing">복사</button></div><p class="note">콘텐츠 시트 「키트구성품」 기준</p><pre id="c_ing">[키트 구성품]
 
 ■ 쿠키 반죽
-  버터(무염) 55g
+  무염버터 포션 10g × 6개 (55g 사용)
   슈가파우더 40g
   계란 1개 (노른자 사용)
   박력분 100g + 덧가루 10g (110g 1팩)
@@ -252,7 +253,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <div class="gcard cold"><div class="gh">🧊 아이스팩 묶음 <span>냉장·냉동 · 3개</span></div>
 <ul>
 <li><b>아이스팩</b> 소형 1개 <em>전날 냉동</em></li>
-<li><b>그대로</b> 버터(무염) 100g <em>소분 여부 미정</em></li>
+<li><b>그대로</b> 무염버터 포션 10g × 6개</li>
 <li><b>보호 포장</b> 계란 1개 <em>깨짐 주의</em></li>
 </ul>
 <p class="gn">아이스팩은 버터 쪽에 붙이고, 계란은 보호 포장 후 위쪽에.</p></div>
@@ -304,7 +305,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <div class="tbl-wrap"><table>
 <thead><tr><th class="l">품목</th><th>1인</th><th>총 필요</th><th>재고</th><th>판정</th><th class="l">비고</th></tr></thead>
 <tbody>
-<tr><td class="l">밀봉팩</td><td>2</td><td><b>62</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">슈가파우더 · 박력분 (버터 소분 시 +31)</td></tr>
+<tr><td class="l">밀봉팩</td><td>2</td><td><b>62</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">슈가파우더 · 박력분</td></tr>
 <tr><td class="l">계란 보호 포장</td><td>1</td><td><b>31</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">에그팩 · 완충재</td></tr>
 <tr><td class="l">종이봉투</td><td>1</td><td><b>31</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">실온 7개 담기</td></tr>
 <tr><td class="l">아이스팩 (소형)</td><td>1</td><td><b>31</b></td><td>29</td><td><span class="warn">2 부족</span></td><td class="l">60 − 찹쌀떡 31 (계산상) · 실제 재고 확인</td></tr>
@@ -391,7 +392,7 @@ border:1px solid var(--line);color:var(--ink);text-decoration:none}
 <ol class="steps">
 <li><b>1. 실온 소분팩 확인</b><span>전날 소분한 슈가파우더 · 박력분 — 31세트씩 맞는지</span></li>
 <li><b>2. 종이봉투 채우기</b><span>밀봉팩 2 + 쿠키틀 · 지퍼백 · 종이호일 · 산타카드 → <b>초코펜은 도착 후</b> 넣기 (12/2 도착 예정)</span></li>
-<li><b>3. 입고 확인</b><span>버터 31 · 계란 31 (금 간 것 제외)</span></li>
+<li><b>3. 입고 확인</b><span>버터 포션 186 · 계란 31 (금 간 것 제외)</span></li>
 <li><b>4. 계란 보호 포장</b><span>1개씩 에그팩/완충재</span></li>
 <li><b>5. 보냉 박싱</b><span>🧊 아이스팩 묶음(아이스팩 → 버터 → 계란) → 🟫 종이봉투 → 레시피카드 · 완충재</span></li>
 <li><b>6. 사진 촬영</b><span>구성품 전체 · 박스 적재 상태</span></li>
@@ -429,7 +430,7 @@ document.querySelectorAll('.tab').forEach(function(b){
   });
 });
 
-var KIT=[{"bag": "🟫 종이봉투 · 밀봉팩", "nm": "슈가파우더", "q": 40, "u": "g", "zone": "실온", "use": "쿠키 반죽"}, {"bag": "🟫 종이봉투 · 밀봉팩", "nm": "박력분", "q": 110, "u": "g", "zone": "실온", "use": "1팩 — 반죽 100g + 덧가루 10g로 나눠 씀"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "크리스마스 쿠키틀", "q": 1, "u": "세트", "zone": "실온", "use": "모양 찍기"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "초코펜 4색", "q": 1, "u": "세트", "zone": "실온", "use": "꾸미기 · 따뜻한 물에 중탕"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "지퍼백(대)", "q": 1, "u": "장", "zone": "실온", "use": "반죽 밀어 펴서 휴지"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "종이호일", "q": 1, "u": "장", "zone": "실온", "use": "에어프라이어용"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "포일아트 산타카드", "q": 1, "u": "세트", "zone": "실온", "use": "도안 + 포일 7p"}, {"bag": "🧊 아이스팩 묶음", "nm": "아이스팩", "q": 1, "u": "개", "zone": "냉동", "use": "전날 냉동실"}, {"bag": "🧊 아이스팩 묶음 · 그대로", "nm": "버터(무염)", "q": 100, "u": "g", "zone": "냉장", "use": "55g 사용 · 100g 1개 그대로(소분 여부 미정)"}, {"bag": "🧊 아이스팩 묶음 · 보호 포장", "nm": "계란", "q": 1, "u": "개", "zone": "냉장", "use": "노른자 사용 · 깨짐 주의"}], HAVE={"아이스팩": 29, "크리스마스 쿠키틀": 32, "포일아트 산타카드": 70, "초코펜 4색": 31}, NOTE={"슈가파우더": "<b>⚠️ 미주문</b> · 단가 미확인", "박력분": "<b>⚠️ 미주문</b> · 견적 2.5kg 4,040원 (쿠팡) · 3,410g 필요 → 2봉", "크리스마스 쿠키틀": "<b>입고</b> 6세트 × 5 = 30 (11/27 · 128,750원) + <b>주문</b> 2세트 (12/1 새벽 · 9,160원) = 32세트", "초코펜 4색": "<b>주문</b> 새로워진 226 초코펜 4색 80g × 31 · 108,500원 · ⚠️ 12/2(수) 도착 = 패킹 당일", "지퍼백(대)": "<b>재고 확인</b> · 단가 미확인", "종이호일": "<b>재고 확인</b> · 단가 미확인", "포일아트 산타카드": "<b>입고</b> 30세트 × 2 (11/24 · 39,000원 · ⚠️ 실제 30인지 60인지 확인) + <b>주문</b> 10세트 (12/1 새벽 · 7,000원)", "아이스팩": "<b>재고</b> 60개 − 찹쌀떡 31개 = <b>29개 (계산상)</b> · ⚠️ 31개에 2개 부족", "버터(무염)": "<b>⚠️ 미주문</b> · 견적 100g 2,950원 (쿠팡)", "계란": "<b>⚠️ 미주문</b> · 견적 30구 8,390원 × 2 (쿠팡) · 패킹 전날~당일 입고"};
+var KIT=[{"bag": "🟫 종이봉투 · 밀봉팩", "nm": "슈가파우더", "q": 40, "u": "g", "zone": "실온", "use": "쿠키 반죽"}, {"bag": "🟫 종이봉투 · 밀봉팩", "nm": "박력분", "q": 110, "u": "g", "zone": "실온", "use": "1팩 — 반죽 100g + 덧가루 10g로 나눠 씀"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "크리스마스 쿠키틀", "q": 1, "u": "세트", "zone": "실온", "use": "모양 찍기"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "초코펜 4색", "q": 1, "u": "세트", "zone": "실온", "use": "꾸미기 · 따뜻한 물에 중탕"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "지퍼백(대)", "q": 1, "u": "장", "zone": "실온", "use": "반죽 밀어 펴서 휴지"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "종이호일", "q": 1, "u": "장", "zone": "실온", "use": "에어프라이어용"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "포일아트 산타카드", "q": 1, "u": "세트", "zone": "실온", "use": "도안 + 포일 7p"}, {"bag": "🧊 아이스팩 묶음", "nm": "아이스팩", "q": 1, "u": "개", "zone": "냉동", "use": "전날 냉동실"}, {"bag": "🧊 아이스팩 묶음 · 그대로", "nm": "무염버터 포션 10g", "q": 6, "u": "개", "zone": "냉장", "use": "포션 6개 = 60g · 55g 사용 (11/30 결정)"}, {"bag": "🧊 아이스팩 묶음 · 보호 포장", "nm": "계란", "q": 1, "u": "개", "zone": "냉장", "use": "노른자 사용 · 깨짐 주의"}], HAVE={"아이스팩": 29, "크리스마스 쿠키틀": 32, "포일아트 산타카드": 70, "초코펜 4색": 31}, NOTE={"슈가파우더": "<b>⚠️ 미주문</b> · 단가 미확인", "박력분": "<b>⚠️ 미주문</b> · 견적 2.5kg 4,040원 (쿠팡) · 3,410g 필요 → 2봉", "크리스마스 쿠키틀": "<b>입고</b> 6세트 × 5 = 30 (11/27 · 128,750원) + <b>주문</b> 2세트 (12/1 새벽 · 9,160원) = 32세트", "초코펜 4색": "<b>주문</b> 새로워진 226 초코펜 4색 80g × 31 · 108,500원 · ⚠️ 12/2(수) 도착 = 패킹 당일", "지퍼백(대)": "<b>재고 확인</b> · 단가 미확인", "종이호일": "<b>재고 확인</b> · 단가 미확인", "포일아트 산타카드": "<b>입고</b> 30세트 × 2 (11/24 · 39,000원 · ⚠️ 실제 30인지 60인지 확인) + <b>주문</b> 10세트 (12/1 새벽 · 7,000원)", "아이스팩": "<b>재고</b> 60개 − 찹쌀떡 31개 = <b>29개 (계산상)</b> · ⚠️ 31개에 2개 부족", "무염버터 포션 10g": "<b>⚠️ 미주문</b> · 프레지덩 무염 포션 100개입 × 2 = 200개 · 74,720원 권장 · 찹쌀떡 남은 9개(계산상) 별도", "계란": "<b>⚠️ 미주문</b> · 견적 30구 8,390원 × 2 (쿠팡) · 패킹 전날~당일 입고"};
 function fmt(n){return Math.round(n).toLocaleString();}
 function zc(z){return '<span class="zc'+((z==='냉장'||z==='냉동')?' cold':z==='확인'?' chk':'')+'">'+z+'</span>';}
 
