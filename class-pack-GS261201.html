@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="v1">
+<meta name="updated" content="2026.11.30 17:10">
+<title>패킹 운영</title>
+<link rel="apple-touch-icon" href="app-icon.png"><link rel="icon" href="app-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF5EC;--ink:#241F1B;--sub:#6B6256;--line:#E7DCC8;--card:#FFFDF9;--point:#B4A032;
+--room:#C2570E;--cold:#2C7BB6;--freeze:#5B5BA6;--ok:#2E7D32;--warn:#B44A1E;--wait:#9A8F7C;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.tb-left{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 13px;transition:.12s}
+.pill:hover{border-color:var(--point);color:var(--point)}
+.tb-right{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--wait);text-align:right}
+.tb-sep{color:#CFC5B2}
+.updated{font-family:"DM Mono",monospace;font-size:12px;color:var(--wait)}
+.hero{padding:26px 0 4px}
+.hero h1{font-family:Hahmlet,"Gowun Batang",serif;font-weight:700;font-size:36px;letter-spacing:-.02em}
+.hero .lead{margin-top:6px;color:var(--sub);font-size:14.5px}
+h2{font-family:Hahmlet,"Gowun Batang",serif;font-size:19px;font-weight:700;margin:0}
+h3{font-size:14.5px;font-weight:700;margin:0}
+.tabrow{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line);margin-top:18px}
+.tabrow .tabs{flex:1;border-bottom:none;margin-top:0}
+.prbtn{flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;margin-bottom:7px;white-space:nowrap}
+.prbtn:hover{border-color:var(--point);color:var(--point)}
+.prhead{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0}
+  .topbar,.tabrow,.foot,.prbtn{display:none!important}
+  .hero{display:none!important}
+  .prhead{display:block!important;font-size:10pt;color:#241F1B;border-bottom:1.5px solid #241F1B;padding-bottom:5mm;margin-bottom:6mm}
+  .prhead #prTab{display:block;font-size:15pt;font-weight:700;margin-top:2mm}
+  .panel{display:none!important}
+  .panel.on{display:block!important}
+  .block{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border-color:#CFC6B4}
+  table{font-size:9pt}
+  th,td{padding:4px 6px}
+  a{text-decoration:none;color:inherit}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:18px;padding-bottom:0}
+.tab{flex:0 0 auto;font-family:inherit;font-size:14px;font-weight:600;color:var(--sub);background:none;border:none;border-bottom:2px solid transparent;padding:11px 14px;cursor:pointer;white-space:nowrap;transition:.12s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--point);border-bottom-color:var(--point)}
+.tab .star{color:#FF5019}
+.panel{display:none;padding-top:6px}
+.panel.on{display:block}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.bh{display:flex;align-items:baseline;gap:9px;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.bh .n{font-family:"DM Mono",monospace;font-size:12px;color:var(--point);font-weight:500}
+.bh .s{font-size:12px;color:var(--wait);margin-left:auto;text-align:right}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--sub)}
+.meta b{color:var(--ink);font-weight:600}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.d{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.d .k{font-size:12px;color:var(--sub);font-weight:500}
+.d .v{font-family:"DM Mono",monospace;font-size:22px;font-weight:700;margin-top:3px;line-height:1.15}
+.d .u{font-size:11.5px;color:var(--wait);margin-top:2px}
+.tbl-wrap{overflow-x:auto;margin:0 -3px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:center;white-space:nowrap}
+th{background:#F4EFE3;font-size:11.5px;font-weight:700;color:var(--sub)}
+td.l{text-align:left;white-space:normal;min-width:150px}
+td.num{font-family:"DM Mono",monospace;text-align:right}
+tr.tot td{background:#EFE7D4;font-weight:700}
+.alert{background:#FBEAE0;border:1px solid #F0D2C0;border-radius:12px;padding:13px 15px;margin-top:11px}
+.alert h3{color:var(--warn);margin-bottom:4px}
+.alert p{font-size:13px;color:var(--sub);line-height:1.6}
+.tip{background:#EDF3ED;border:1px solid #D5E4D5;border-radius:12px;padding:13px 15px;margin-top:11px}
+.tip h3{color:var(--ok);margin-bottom:4px}
+.tip p{font-size:13px;color:var(--sub);line-height:1.6}
+.note{font-size:12.5px;color:var(--wait);margin-top:9px;line-height:1.65}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-bottom:1px dashed var(--line);font-size:13.5px}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--point);color:#fff;font-family:"DM Mono",monospace;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps li b{display:block;font-size:14px;margin-bottom:1px}
+ol.steps li span{color:var(--sub);font-size:12.5px}
+.chk{list-style:none}
+.chk li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.chk li:last-child{border-bottom:none}
+.foot{margin-top:26px;font-family:"DM Mono",monospace;font-size:11px;color:var(--wait);text-align:center}
+@media(max-width:640px){.hero h1{font-size:28px}.tb-right{flex-direction:column;align-items:flex-end;gap:2px}.tb-sep{display:none}}
+
+.cbx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.cbh h3{font-size:14.5px;font-weight:700}
+.cbtn{font-size:12px;padding:5px 13px;border-radius:16px;border:1px solid var(--line);
+background:#F1EFE9;color:var(--ink);cursor:pointer;font-family:inherit;white-space:nowrap}
+.cbtn:hover{background:#E7E2D6}
+.cbx pre{white-space:pre-wrap;font-family:Pretendard,sans-serif;font-size:13.5px;line-height:1.75;
+color:var(--sub);background:#FBF8F1;border-radius:9px;padding:12px 14px;margin:0}
+.num{text-align:right;font-family:"DM Mono",monospace}
+.bad{color:var(--warn);font-weight:700}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.wait{color:var(--wait)}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.gcard.room{border-left:5px solid var(--room)}
+.gcard.cold{border-left:5px solid var(--cold)}
+.gh{font-weight:700;font-size:15px;margin-bottom:8px}
+.gh span{font-size:12px;color:var(--wait);font-weight:500;margin-left:6px}
+.gcard ul{list-style:none}
+.gcard li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.gcard li:last-child{border-bottom:none}
+.gcard li b{display:inline-block;min-width:58px;font-size:11.5px;color:var(--sub);font-weight:600}
+.gcard li em{font-style:normal;font-size:12px;color:var(--warn);margin-left:4px}
+.gn{font-size:12px;color:var(--cold);margin-top:8px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lk{font-size:13px;padding:7px 14px;border-radius:9px;background:#F1EFE9;
+border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.empty-tab{padding:44px 0;text-align:center;color:var(--wait);font-size:14px}
+.zc{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:#F1EFE9;color:var(--sub);white-space:nowrap}
+.zc.cold{background:#E6EEF5;color:#3D5F7A;font-weight:600}
+.zc.chk{background:#FFF4D6;color:#8A6A12;font-weight:600}
+</style></head><body><div class="wrap">
+
+<div class="topbar">
+<div class="tb-left">
+<a class="pill" href="class.html">← 클래스 홈</a>
+<a class="pill" href="class-chat.html" target="_blank" rel="noopener">💬 작업 대화</a>
+</div>
+<div class="tb-right"><span>AI 워크스페이스 › 클래스 › 패킹 운영</span><span class="tb-sep">|</span><span class="updated" id="upd"></span></div>
+</div>
+
+<header class="hero">
+<h1>패킹 운영</h1>
+<p class="lead">GS-2612-01 · 크리스마스 쿠키만들기 · 경기도지식 온라인</p>
+</header>
+
+<div class="prhead"><b>GS-2612-01</b> 크리스마스 쿠키만들기 · 12/4(금) 16:00 · 31세트<span id="prTab"></span></div>
+<div class="tabrow">
+<div class="tabs">
+<button class="tab on" data-t="t1">개요</button>
+<button class="tab" data-t="tR">레시피</button>
+<button class="tab" data-t="t2">소스 배합</button>
+<button class="tab" data-t="t3">패킹 구성</button>
+<button class="tab" data-t="t4">소모품</button>
+<button class="tab" data-t="t6">송장·배송</button>
+<button class="tab" data-t="t7">수업 준비</button>
+<button class="tab" data-t="tP"><span class="star">★</span> 준비·패킹</button>
+</div>
+<button class="prbtn" onclick="printTab()">🖨 이 탭 인쇄</button>
+</div>
+
+<div class="panel on" id="t1">
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>수업 정보</h2><span class="s">31세트 = 수강생 30 + 선생님 1</span></div>
+<div class="meta">
+<span>수업일 <b>2026.12.4 (금) 16:00</b></span>
+<span>형식 <b>줌 온라인 + 사전 배송</b></span>
+<span>선생님 <b>박지수</b></span>
+<span>패킹 <b>12/2 (수)</b></span>
+<span>도착 <b>12/3 (목)</b> 예정</span>
+</div>
+<p class="note">냉장 재료(버터·계란)가 들어가는 <b>보냉 키트</b>입니다. 패킹 D-2 → 도착 D-1. 대상: 초등 이상 (어른 도움).</p>
+</section>
+
+<div class="alert">
+<h3>⚠️ 패킹 전에 해결할 것</h3>
+<p><b>1. 발주 — 11/30 현재 전부 미주문</b> · 쿠키틀 · 초코펜은 스마트스토어라 <b>오늘 주문</b>해야 12/2 패킹에 맞음 · 버터 · 계란 · 박력분 · 슈가파우더는 쿠팡 12/1 밤까지<br>
+<b>2. 버터</b> — 100g 1개 그대로 보낼지, 55g으로 소분할지 결정<br>
+<b>3. 계란 배송</b> — 생계란 1개 · 깨짐 방지 포장(계란 보호 트레이/에그팩) 필요<br>
+<b>4. 아이스팩 2개 부족</b> — 60개 − 찹쌀떡 31개 = 29개 (계산상) · 실제 재고 확인<br>
+<b>5. 선생님 확인</b> — 에어프라이어 온도·시간 · 레시피 2번(노른자만?)·7번 누락<br>
+<b>6. 단가 미확인</b> — 슈가파우더 · 쿠키틀 · 초코펜 · 종이호일 · 지퍼백</p>
+</div>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>타임라인</h2><span class="s">발주 → 수업일</span></div>
+<ol class="steps">
+<li><b>11/30 (월) — 발주 ①</b><span>쿠키틀 · 초코펜 (스마트스토어, 배송 2~3일) · 포일아트 카드 주문 여부 확인</span></li>
+<li><b>12/1 (화) 밤까지 — 발주 ②</b><span>버터 · 계란 · 박력분 · 슈가파우더 (쿠팡 로켓) · 아이스팩 보충</span></li>
+<li><b>12/1 (화) 밤 — 패킹 전날</b><span>아이스팩 31개 냉동실 · 실온 밀봉 소분(슈가파우더 40g · 박력분 110g) · 라벨</span></li>
+<li><b>12/2 (수) — 패킹일</b><span>입고 확인(버터 · 계란) → 계란 보호 포장 → 보냉 박싱 → 사진 → 발송</span></li>
+<li><b>12/3 (목) — 도착</b><span>수령 안내 문자 · 「받으면 바로 냉장」</span></li>
+<li><b>12/4 (금) 16:00 — 수업</b><span>줌 라이브 (경기도지식 주최) · 박지수 선생님</span></li>
+</ol>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">03</span><h2>진행 현황</h2></div>
+<div class="dash">
+<div class="d"><div class="k">재료 발주</div><div class="v" style="color:var(--warn)">미주문</div><div class="u">10품목 · 오늘~내일 주문</div></div>
+<div class="d"><div class="k">버터</div><div class="v" style="color:var(--warn)">결정</div><div class="u">100g 그대로 / 55g 소분</div></div>
+<div class="d"><div class="k">포장재</div><div class="v" style="color:var(--warn)">확인</div><div class="u">보냉박스 · 계란 보호 · 밀봉팩 · 종이봉투</div></div>
+<div class="d"><div class="k">레시피카드</div><div class="v" style="color:var(--warn)">제작 전</div><div class="u">선생님 레시피 확인 후</div></div>
+</div>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">04</span><h2>확정된 결정</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th>결정</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td class="l">세트 수</td><td>31세트</td><td class="l">수강생 30 + 선생님 1</td></tr>
+<tr><td class="l">보관</td><td><b>냉장 키트</b></td><td class="l">아이스팩 1 + 보냉 포장 (버터 · 계란)</td></tr>
+<tr><td class="l">포장 방식</td><td>종이봉투 + 아이스팩 묶음</td><td class="l">찹쌀떡과 같은 방식 · 가루는 밀봉팩</td></tr>
+<tr><td class="l">박력분</td><td><b>1팩 110g</b></td><td class="l">반죽 100g + 덧가루 10g · 찹쌀떡 전분과 같은 방식 (변경 가능)</td></tr>
+<tr><td class="l">계란</td><td>1개 통째</td><td class="l">노른자만 사용 · 분리는 수강생이</td></tr>
+</tbody></table></div>
+</section>
+</div>
+<div class="panel" id="tR"><p class="note" style="margin-top:14px">아래 문구가 <b>레시피카드</b>에 들어갑니다. 만드는 법은 선생님 레시피 확인 후 채웁니다.</p><div class="cbx"><div class="cbh"><h3>키트 구성품</h3><button class="cbtn" data-c="c_ing">복사</button></div><p class="note">콘텐츠 시트 「키트구성품」 기준</p><pre id="c_ing">[키트 구성품]
+
+■ 쿠키 반죽
+  버터(무염) 55g
+  슈가파우더 40g
+  계란 1개 (노른자 사용)
+  박력분 100g + 덧가루 10g (110g 1팩)
+
+■ 도구·데코
+  크리스마스 쿠키틀 · 초코펜 4색
+  지퍼백(대) · 종이호일(에어프라이어용)
+
+■ 만들기
+  포일아트 산타카드 (도안 + 포일 7p)
+
+*알레르기 유발물질: 밀, 계란, 우유</pre></div><div class="cbx"><div class="cbh"><h3>집에서 준비해 주세요</h3><button class="cbtn" data-c="c_home">복사</button></div><pre id="c_home">[집에서 준비해 주세요]
+
+  · 오븐 또는 에어프라이어
+  · 믹싱볼 · 넓적한 주걱(또는 볶음용 주걱)
+  · 덧가루용 그릇 1개
+  · 초코펜 중탕용 따뜻한 물 · 키친타월
+  · 반죽을 휴지할 냉동실 공간
+
+※ 받으시면 버터 · 계란은 바로 냉장 보관해 주세요.
+※ 버터와 계란은 수업 1시간 전에 꺼내 실온에 두세요.</pre></div></div>
+<div class="panel" id="t2"><div class="empty-tab">이번 수업은 <b>해당 없음</b>입니다.<br>
+반죽은 수강생이 수업 중 직접 만듭니다. 우리가 배합해 보내는 소스가 없습니다.</div></div>
+<div class="panel" id="t3">
+<section class="block">
+<div class="bh"><span class="n">00</span><h2>이번 키트 — 이렇게 모아 담기</h2><span class="s">1세트 = 종이봉투 1 + 아이스팩 묶음 1</span></div>
+<div class="grp">
+<div class="gcard room"><div class="gh">🟫 종이봉투 <span>실온 · 7개</span></div>
+<ul>
+<li><b>밀봉팩</b> 슈가파우더 40g</li>
+<li><b>밀봉팩</b> 박력분 110g <em>라벨 「반죽 100g + 덧가루 10g」</em></li>
+<li><b>그대로</b> 크리스마스 쿠키틀 1세트</li>
+<li><b>그대로</b> 초코펜 4색</li>
+<li><b>그대로</b> 지퍼백(대) 1 · 종이호일 1</li>
+<li><b>그대로</b> 포일아트 산타카드 1세트</li>
+</ul></div>
+<div class="gcard cold"><div class="gh">🧊 아이스팩 묶음 <span>냉장·냉동 · 3개</span></div>
+<ul>
+<li><b>아이스팩</b> 소형 1개 <em>전날 냉동</em></li>
+<li><b>그대로</b> 버터(무염) 100g <em>소분 여부 미정</em></li>
+<li><b>보호 포장</b> 계란 1개 <em>깨짐 주의</em></li>
+</ul>
+<p class="gn">아이스팩은 버터 쪽에 붙이고, 계란은 보호 포장 후 위쪽에.</p></div>
+</div>
+<p class="note">박스에는 아이스팩 묶음을 아래, 종이봉투를 위에 올리고 레시피카드를 맨 위에 둡니다.</p>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>1인 구성 — 10품목</h2><span class="s">종이봉투 7 · 아이스팩 묶음 3</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>담는 곳</th><th class="l">내용물</th><th>1인</th><th>보관</th><th class="l">쓰임</th></tr></thead>
+<tbody id="pkBody"></tbody>
+</table></div>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>재료별 소분 총량</h2>
+<span class="s">인원 <input type="number" id="ipax" value="31" min="1" style="width:56px"> 세트</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="l">재료</th><th>1인</th><th>총 필요량</th><th>확보</th><th>남는 양</th><th class="l">메모</th></tr></thead>
+<tbody id="matBody"></tbody>
+</table></div>
+<p class="note">확보량은 마스터 발주 시트의 주문량입니다. 주문하시면 채웁니다.</p>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">03</span><h2>소분 시 주의</h2></div>
+<ul class="chk">
+<li><b>박력분 110g 1팩</b> — 라벨에 「반죽 100g + 덧가루 10g」 표기.</li>
+<li><b>슈가파우더</b> — 고운 가루라 날림 · 습기에 굳음 → 밀봉 확실히.</li>
+<li><b>계란</b> — 금 간 것 제외 · 1개씩 보호 포장(에그팩/완충재) · 박싱 직전까지 냉장.</li>
+<li><b>초코펜</b> — 뚜껑 닫힘 확인 · 4색 1세트씩.</li>
+</ul>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">04</span><h2>박스 적재 순서</h2></div>
+<ol class="steps">
+<li><b>아래 — 🧊 아이스팩 묶음</b><span>아이스팩 + 버터 → 그 위에 계란(보호 포장)</span></li>
+<li><b>위 — 🟫 종이봉투</b><span>밀봉팩 슈가파우더 · 박력분 + 쿠키틀 · 초코펜 · 지퍼백 · 종이호일 · 산타카드</span></li>
+<li><b>맨 위 — 레시피카드</b></li>
+</ol>
+<p class="note">계란이 눌리지 않게 빈 공간은 완충재로 채웁니다.</p>
+</section>
+</div>
+<div class="panel" id="t4">
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>포장 소모품 소요량</h2><span class="s">31세트 기준</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="l">품목</th><th>1인</th><th>총 필요</th><th>재고</th><th>판정</th><th class="l">비고</th></tr></thead>
+<tbody>
+<tr><td class="l">밀봉팩</td><td>2</td><td><b>62</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">슈가파우더 · 박력분 (버터 소분 시 +31)</td></tr>
+<tr><td class="l">계란 보호 포장</td><td>1</td><td><b>31</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">에그팩 · 완충재</td></tr>
+<tr><td class="l">종이봉투</td><td>1</td><td><b>31</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">실온 7개 담기</td></tr>
+<tr><td class="l">아이스팩 (소형)</td><td>1</td><td><b>31</b></td><td>29</td><td><span class="warn">2 부족</span></td><td class="l">60 − 찹쌀떡 31 (계산상) · 실제 재고 확인</td></tr>
+<tr><td class="l">보냉 박스 / 은박 보냉백</td><td>1</td><td><b>31</b></td><td>확인</td><td><span class="wait">확인</span></td><td class="l">냉장 키트 필수</td></tr>
+<tr><td class="l">라벨 스티커</td><td>—</td><td>—</td><td>확인</td><td><span class="wait">확인</span></td><td class="l">박력분 「반죽 100g + 덧가루 10g」 · 품목명</td></tr>
+<tr><td class="l">송장</td><td>1</td><td><b>31</b></td><td>—</td><td><span class="wait">대기</span></td><td class="l">명단 확정 후 출력</td></tr>
+<tr><td class="l">레시피카드</td><td>1</td><td><b>31</b></td><td>—</td><td><span class="warn">제작 전</span></td><td class="l">선생님 레시피 확인 후</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>패킹 전날 확인 (12/1 밤)</h2></div>
+<ul class="chk">
+<li>아이스팩 31개 이상 <b>냉동실</b>에 넣기</li>
+<li>입고 확인 — 쿠키틀 · 초코펜 · 박력분 · 슈가파우더 · 산타카드</li>
+<li>실온 밀봉 소분 31세트 — 슈가파우더 40 · 박력분 110</li>
+<li>보냉 박스 · 밀봉팩 62 · 종이봉투 31 · 계란 보호 포장 31 확인</li>
+<li>수강생 명단·주소 확정 (경기도지식) · 선생님 주소</li>
+<li>레시피카드 출력 31장</li>
+</ul>
+</section>
+</div>
+<div class="panel" id="t6">
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>송장</h2><span class="s">31건 · 선생님 포함</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="l">항목</th><th class="l">내용</th></tr></thead>
+<tbody>
+<tr><td class="l">발송일</td><td class="l"><b>12/2 (수)</b> — 수업 D-2</td></tr>
+<tr><td class="l">도착</td><td class="l">12/3 (목) 예정</td></tr>
+<tr><td class="l">건수</td><td class="l">31건 (수강생 30 + 선생님 1)</td></tr>
+<tr><td class="l">보관</td><td class="l"><b>냉장</b> · 「냉장 · 계란 깨짐 주의」 표시</td></tr>
+<tr><td class="l">배송</td><td class="l">새벽배송 가능 지역 (과정개요서 안내 기준)</td></tr>
+<tr><td class="l">명단 출처</td><td class="l">경기도지식 제공</td></tr>
+</tbody></table></div>
+<p class="note">명단·주소·연락처는 이 화면에 적지 않습니다. 드롭박스 「02 신청명단」에서 봅니다.</p>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>수령 안내 문자</h2></div>
+<div class="cbx"><div class="cbh"><h3>도착일 발송</h3><button class="cbtn" data-c="c_sms">복사</button></div>
+<pre id="c_sms">[공공의주방] 크리스마스 쿠키 키트가 도착했습니다.
+
+· 버터 · 계란은 받으시면 바로 냉장 보관해 주세요.
+· 수업 1시간 전에 버터와 계란을 꺼내 실온에 두세요.
+· 박력분은 110g 1팩입니다. 100g은 반죽에, 남은 10g은 덧가루로 쓰세요.
+· 반죽을 휴지할 냉동실 공간을 미리 비워 두세요.
+
+수업 12월 4일(금) 16:00 · 줌 링크는 경기도지식에서 안내드립니다.</pre></div>
+</section>
+</div>
+<div class="panel" id="t7">
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>수업 개요</h2></div>
+<div class="meta">
+<span>일시 <b>2026.12.4 (금) 16:00</b></span>
+<span>선생님 <b>박지수</b></span>
+<span>인원 <b>30명</b></span>
+</div>
+<p class="note"><b>줌 진행은 경기도지식(주최)이 합니다.</b> 우리는 키트 발송까지입니다.</p>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>수업 전 확인</h2></div>
+<ul class="chk">
+<li>배송 도착 확인 (12/3) · 미도착 · 계란 파손 건 대응</li>
+<li>선생님께 키트 도착 확인</li>
+<li>선생님 확인 — 에어프라이어 온도·시간 · 레시피 보완</li>
+</ul>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">03</span><h2>수업 중 안전 안내</h2></div>
+<ul class="chk">
+<li><b>오븐·에어프라이어 · 뜨거운 물</b>은 어른이 함께</li>
+<li>에어프라이어는 바스켓 크기에 따라 나눠 굽기</li>
+<li>알레르기 — <b>밀, 계란, 우유</b></li>
+</ul>
+</section>
+</div>
+<div class="panel" id="tP">
+<section class="block">
+<div class="bh"><span class="n">01</span><h2>패킹 당일 순서</h2><span class="s">12/2 (수)</span></div>
+<ol class="steps">
+<li><b>1. 실온 소분팩 확인</b><span>전날 소분한 슈가파우더 · 박력분 — 31세트씩 맞는지</span></li>
+<li><b>2. 종이봉투 채우기</b><span>밀봉팩 2 + 쿠키틀 · 초코펜 · 지퍼백 · 종이호일 · 산타카드</span></li>
+<li><b>3. 입고 확인</b><span>버터 31 · 계란 31 (금 간 것 제외)</span></li>
+<li><b>4. 계란 보호 포장</b><span>1개씩 에그팩/완충재</span></li>
+<li><b>5. 보냉 박싱</b><span>🧊 아이스팩 묶음(아이스팩 → 버터 → 계란) → 🟫 종이봉투 → 레시피카드 · 완충재</span></li>
+<li><b>6. 사진 촬영</b><span>구성품 전체 · 박스 적재 상태</span></li>
+<li><b>7. 송장 부착·출발</b><span>「냉장 · 계란 깨짐 주의」 표시</span></li>
+</ol>
+<p class="note">버터 · 계란은 <b>박싱 직전까지 냉장고</b>에 두고, 마지막에 꺼내 바로 담습니다.</p>
+</section>
+
+<section class="block">
+<div class="bh"><span class="n">02</span><h2>바로가기</h2></div>
+<div class="links">
+<a class="lk" href="class.html">클래스 홈</a>
+<a class="lk" href="class-chat.html" target="_blank" rel="noopener">작업 대화</a>
+</div>
+</section>
+</div>
+
+<div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+  var u=document.querySelector('meta[name=updated]').content,v=document.querySelector('meta[name=version]').content;
+  var t='업데이트 '+u+' · '+v;
+  document.getElementById('upd').textContent=t;
+  document.getElementById('foot').textContent='패킹 운영 · GS-2612-01 · '+t;
+})();
+
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+var KIT=[{"bag": "🟫 종이봉투 · 밀봉팩", "nm": "슈가파우더", "q": 40, "u": "g", "zone": "실온", "use": "쿠키 반죽"}, {"bag": "🟫 종이봉투 · 밀봉팩", "nm": "박력분", "q": 110, "u": "g", "zone": "실온", "use": "1팩 — 반죽 100g + 덧가루 10g로 나눠 씀"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "크리스마스 쿠키틀", "q": 1, "u": "세트", "zone": "실온", "use": "모양 찍기"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "초코펜 4색", "q": 1, "u": "세트", "zone": "실온", "use": "꾸미기 · 따뜻한 물에 중탕"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "지퍼백(대)", "q": 1, "u": "장", "zone": "실온", "use": "반죽 밀어 펴서 휴지"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "종이호일", "q": 1, "u": "장", "zone": "실온", "use": "에어프라이어용"}, {"bag": "🟫 종이봉투 · 그대로", "nm": "포일아트 산타카드", "q": 1, "u": "세트", "zone": "실온", "use": "도안 + 포일 7p"}, {"bag": "🧊 아이스팩 묶음", "nm": "아이스팩", "q": 1, "u": "개", "zone": "냉동", "use": "전날 냉동실"}, {"bag": "🧊 아이스팩 묶음 · 그대로", "nm": "버터(무염)", "q": 100, "u": "g", "zone": "냉장", "use": "55g 사용 · 100g 1개 그대로(소분 여부 미정)"}, {"bag": "🧊 아이스팩 묶음 · 보호 포장", "nm": "계란", "q": 1, "u": "개", "zone": "냉장", "use": "노른자 사용 · 깨짐 주의"}], HAVE={"아이스팩": 29}, NOTE={"슈가파우더": "<b>⚠️ 미주문</b> · 단가 미확인", "박력분": "<b>⚠️ 미주문</b> · 견적 2.5kg 4,040원 (쿠팡) · 3,410g 필요 → 2봉", "크리스마스 쿠키틀": "<b>⚠️ 미주문</b> · 스마트스토어(베이킹플라자) · 단가 미확인 · 배송 2~3일 → 오늘 주문", "초코펜 4색": "<b>⚠️ 미주문</b> · 스마트스토어(쿡앤베이크) · 단가 미확인 · 배송 2~3일 → 오늘 주문", "지퍼백(대)": "<b>재고 확인</b> · 단가 미확인", "종이호일": "<b>재고 확인</b> · 단가 미확인", "포일아트 산타카드": "<b>확인</b> · 견적 40세트 26,500원 (30+10) · 주문 여부 확인", "아이스팩": "<b>재고</b> 60개 − 찹쌀떡 31개 = <b>29개 (계산상)</b> · ⚠️ 31개에 2개 부족", "버터(무염)": "<b>⚠️ 미주문</b> · 견적 100g 2,950원 (쿠팡)", "계란": "<b>⚠️ 미주문</b> · 견적 30구 8,390원 × 2 (쿠팡) · 패킹 전날~당일 입고"};
+function fmt(n){return Math.round(n).toLocaleString();}
+function zc(z){return '<span class="zc'+((z==='냉장'||z==='냉동')?' cold':z==='확인'?' chk':'')+'">'+z+'</span>';}
+
+function render(){
+  var pax=Math.max(1,parseInt(document.getElementById('ipax').value)||31);
+  var h='';
+  KIT.forEach(function(k){
+    h+='<tr><td>'+k.bag+'</td><td class="l"><b>'+k.nm+'</b></td><td class="num">'+k.q+k.u+'</td>'
+      +'<td>'+zc(k.zone)+'</td><td class="l">'+k.use+'</td></tr>';
+  });
+  document.getElementById('pkBody').innerHTML=h;
+
+  var need={},unit={},order=[];
+  KIT.forEach(function(k){ if(!(k.nm in need)){need[k.nm]=0;order.push(k.nm);} need[k.nm]+=k.q; unit[k.nm]=k.u; });
+  var m='';
+  order.forEach(function(nm){
+    var per=need[nm],u=unit[nm],tot=per*pax,have=HAVE[nm];
+    var haveS=(have==null)?'<span class="wait">확인</span>':fmt(have)+u;
+    var left=(have==null)?null:have-tot;
+    var leftS=(left==null)?'<span class="wait">—</span>':(left<0?'⚠️ '+fmt(-left)+u+' 부족':(left===0?'<span class="warn">0 (여유 없음)</span>':fmt(left)+u));
+    m+='<tr><td class="l">'+nm+'</td><td class="num">'+per+u+'</td>'
+      +'<td class="num"><b>'+fmt(tot)+u+'</b></td><td class="num">'+haveS+'</td>'
+      +'<td class="num '+(left!=null&&left<0?'bad':'')+'">'+leftS+'</td>'
+      +'<td class="l">'+(NOTE[nm]||'')+'</td></tr>';
+  });
+  document.getElementById('matBody').innerHTML=m;
+}
+var ip=document.getElementById('ipax'); if(ip) ip.addEventListener('input',render);
+render();
+
+document.querySelectorAll('.cbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.c); if(!el)return;
+    navigator.clipboard.writeText(el.textContent).then(function(){
+      var o=b.textContent; b.textContent='복사됨'; setTimeout(function(){b.textContent=o;},1200);
+    });
+  });
+});
+function printTab(){ window.print(); }
+</script>
+</body></html>
