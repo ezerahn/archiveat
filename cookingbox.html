@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="version" content="1">
+  <meta name="updated" content="2026-12-01">
+  <title>쿠킹박스 홈 · ARCHIVEAT</title>
+  <style>
+    /* ── 브랜드 CSS 변수 ── */
+    :root {
+      --bg:        #FAF5EC;
+      --card:      #FFFDF9;
+      --text:      #241F1B;
+      --text-sub:  #6B6560;
+      --border:    #E8E2D8;
+      --olive:     #B4A032;
+      --olive-lt:  #EDE9C8;
+      --yellow:    #F0AA32;
+      --yellow-lt: #FDF3DA;
+      --green:     #5A7A52;
+      --green-lt:  #DFF0DC;
+      --gray:      #9E9A95;
+      --gray-lt:   #EFEFED;
+      --shadow:    0 2px 8px rgba(36,31,27,.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── 헤더 ── */
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-back {
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .header-back:hover { background: var(--bg); }
+    .header-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--text-sub);
+    }
+    .header-divider { width: 1px; height: 18px; background: var(--border); }
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .header-badge {
+      font-size: 11px;
+      background: var(--olive-lt);
+      color: var(--olive);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+    .header-chat {
+      font-size: 11px;
+      color: var(--olive);
+      border: 1px solid var(--olive-lt);
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .header-chat:hover { background: var(--olive-lt); }
+
+    /* ── 본문 ── */
+    .main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* ── 섹션 타이틀 ── */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── 요약 지표 ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-left: 2px;
+    }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 5px;
+    }
+    .stat-card.highlight .stat-value { color: var(--olive); }
+
+    /* ── 마스터파일 카드 ── */
+    .master-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .master-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .master-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .master-num {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--olive);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .master-num.gray { background: var(--gray); }
+    .master-info { flex: 1; }
+    .master-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .master-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .master-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .master-chip {
+      font-size: 11px;
+      background: var(--olive-lt);
+      color: var(--olive);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .master-chip.gray {
+      background: var(--gray-lt);
+      color: var(--gray);
+    }
+    .master-actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 2px;
+    }
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-sm:hover { background: var(--olive-lt); border-color: var(--olive); color: var(--olive); }
+    .btn-sm.primary {
+      background: var(--olive);
+      color: #fff;
+      border-color: var(--olive);
+    }
+    .btn-sm.primary:hover { background: #9C8C2A; }
+    .btn-sm.disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── 도구 카드 ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: box-shadow .15s, transform .1s;
+    }
+    .tool-card:hover {
+      box-shadow: 0 4px 16px rgba(36,31,27,.12);
+      transform: translateY(-1px);
+    }
+    .tool-card.soon { opacity: .55; cursor: not-allowed; }
+    .tool-card.soon:hover { box-shadow: var(--shadow); transform: none; }
+    .tool-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .tool-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tool-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .tool-status {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 8px;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+    .tool-status.ready {
+      background: var(--green-lt);
+      color: var(--green);
+    }
+    .tool-status.soon {
+      background: var(--gray-lt);
+      color: var(--gray);
+    }
+
+    /* ── 안내 박스 ── */
+    .notice-box {
+      background: var(--yellow-lt);
+      border: 1px solid #F0D080;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: #5A4A00;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .notice-box strong { font-weight: 700; }
+
+    /* ── 푸터 ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 680px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .master-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .tools-grid { grid-template-columns: 1fr; }
+      .header-brand { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 헤더 ── -->
+<header class="header">
+  <a href="index.html" class="header-back">← 메인홈</a>
+  <span class="header-brand">ARCHIVEAT</span>
+  <div class="header-divider"></div>
+  <span class="header-title">쿠킹박스</span>
+  <span class="header-badge">운영홈</span>
+  <div class="header-right">
+    <span class="header-meta" id="ver-display">v1 · 2026-12-01</span>
+    <a href="https://claude.ai/chat/94d51b86-1072-496c-9f91-83bf795487d4"
+       target="_blank" class="header-chat">💬 작업창</a>
+  </div>
+</header>
+
+<!-- ── 본문 ── -->
+<main class="main">
+
+  <!-- 요약 지표 -->
+  <div class="section-title">현황 요약</div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">등록 메뉴</div>
+      <div class="stat-value">26<span class="stat-unit">개</span></div>
+      <div class="stat-sub">① 카테고리마스터 기준</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">등록 재료</div>
+      <div class="stat-value">277<span class="stat-unit">종</span></div>
+      <div class="stat-sub">② 재료단가표 기준</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-label">구성품 등록 메뉴</div>
+      <div class="stat-value">26<span class="stat-unit">개</span></div>
+      <div class="stat-sub">③ 구성품마스터 기준</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">이번달 주문</div>
+      <div class="stat-value">—</div>
+      <div class="stat-sub">④ 발주마스터 연동 예정</div>
+    </div>
+  </div>
+
+  <!-- 마스터 파일 -->
+  <div class="section-title">마스터 파일</div>
+  <div class="master-grid">
+
+    <!-- ① 카테고리마스터 -->
+    <div class="master-card">
+      <div class="master-card-top">
+        <div class="master-num">①</div>
+        <div class="master-info">
+          <div class="master-name">카테고리마스터</div>
+          <div class="master-desc">전체 메뉴 현황판. 메뉴 등록 여부·분류·진열 상태 관리. 87개 메뉴 목록.</div>
+        </div>
+      </div>
+      <div class="master-stats">
+        <span class="master-chip">총 87개 메뉴</span>
+        <span class="master-chip">v23</span>
+      </div>
+      <div class="master-actions">
+        <button class="btn-sm primary" onclick="alert('드롭박스에서 ①카테고리마스터_v23.xlsx를 열어주세요')">📂 열기</button>
+        <button class="btn-sm">역할: 메뉴 현황 관리</button>
+      </div>
+    </div>
+
+    <!-- ② 레시피마스터 -->
+    <div class="master-card">
+      <div class="master-card-top">
+        <div class="master-num">②</div>
+        <div class="master-info">
+          <div class="master-name">레시피마스터 (SSOT)</div>
+          <div class="master-desc">모든 재료·단가 원본. 7개 시트. 재료단가표(D열 재료명)가 ③ 연동 기준.</div>
+        </div>
+      </div>
+      <div class="master-stats">
+        <span class="master-chip">재료 277종</span>
+        <span class="master-chip">7개 시트</span>
+        <span class="master-chip">v59</span>
+      </div>
+      <div class="master-actions">
+        <button class="btn-sm primary" onclick="alert('드롭박스에서 ②레시피마스터_v59.xlsx를 열어주세요')">📂 열기</button>
+        <button class="btn-sm">역할: 재료·단가 SSOT</button>
+      </div>
+    </div>
+
+    <!-- ③ 구성품마스터 -->
+    <div class="master-card">
+      <div class="master-card-top">
+        <div class="master-num">③</div>
+        <div class="master-info">
+          <div class="master-name">구성품마스터</div>
+          <div class="master-desc">메뉴별 구성품 목록·보관방법·패킹 구분. 19개 카테고리 시트. 발주·패킹의 핵심 원본.</div>
+        </div>
+      </div>
+      <div class="master-stats">
+        <span class="master-chip">19개 시트</span>
+        <span class="master-chip">v12</span>
+      </div>
+      <div class="master-actions">
+        <button class="btn-sm primary" onclick="alert('드롭박스에서 ③구성품마스터_v12.xlsx를 열어주세요')">📂 열기</button>
+        <button class="btn-sm">역할: 발주·패킹 기준</button>
+      </div>
+    </div>
+
+    <!-- ④ 발주마스터 -->
+    <div class="master-card">
+      <div class="master-card-top">
+        <div class="master-num gray">④</div>
+        <div class="master-info">
+          <div class="master-name">발주마스터</div>
+          <div class="master-desc">주문 접수 → 발주리스트 → 패킹리스트 자동 생성. 설계 중.</div>
+        </div>
+      </div>
+      <div class="master-stats">
+        <span class="master-chip gray">설계 중</span>
+        <span class="master-chip gray">미완성</span>
+      </div>
+      <div class="master-actions">
+        <button class="btn-sm disabled">📂 열기</button>
+        <button class="btn-sm">역할: 주문→발주→패킹</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 도구 -->
+  <div class="section-title">도구</div>
+  <div class="tools-grid">
+
+    <div class="tool-card soon">
+      <div class="tool-icon">📋</div>
+      <div class="tool-name">발주서 만들기</div>
+      <div class="tool-desc">주문 수량 입력 → 메뉴별 구성품 자동 합산 → 재료별 발주 수량 산출</div>
+      <span class="tool-status soon">준비 중</span>
+    </div>
+
+    <div class="tool-card soon">
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">패킹리스트 만들기</div>
+      <div class="tool-desc">고객별 냉장·냉동·실온 구분 패킹 리스트 생성</div>
+      <span class="tool-status soon">준비 중</span>
+    </div>
+
+    <div class="tool-card soon">
+      <div class="tool-icon">🧾</div>
+      <div class="tool-name">원가 계산기</div>
+      <div class="tool-desc">메뉴·수량 선택 시 구성품 원가 자동 계산</div>
+      <span class="tool-status soon">준비 중</span>
+    </div>
+
+  </div>
+
+  <!-- 안내 -->
+  <div class="notice-box">
+    <strong>📌 데이터 수정 원칙</strong><br>
+    이 홈의 숫자는 엑셀 마스터가 원본입니다. 화면에서 직접 수정하지 말고,
+    <strong>드롭박스 → 마스터 수정 → 채팅창에 전달</strong> 순으로 업데이트하세요.<br>
+    재료명 완전 일치 원칙: ② 재료단가표 D열 재료명 = ③ 구성품마스터 C열 구성품명 (한 글자라도 다르면 매칭 오류)
+  </div>
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <span>cookingbox.html · <span id="ver-foot">v1</span> · 2026.12</span>
+    <span>ARCHIVEAT · 공공의주방</span>
+  </div>
+
+</main>
+
+<script>
+  // 버전·날짜 메타 → 화면 반영
+  const v = document.querySelector('meta[name="version"]')?.content || '';
+  const u = document.querySelector('meta[name="updated"]')?.content || '';
+  const verStr = `v${v} · ${u}`;
+  document.getElementById('ver-display').textContent = verStr;
+  document.getElementById('ver-foot').textContent = `v${v}`;
+</script>
+
+</body>
+</html>
