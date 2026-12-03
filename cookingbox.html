@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="3">
-  <meta name="updated" content="2026-12-03">
+  <meta name="version" content="v4">
+  <meta name="updated" content="2026.12.03 17:57">
   <title>쿠킹박스 홈 · ARCHIVEAT</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ── 브랜드 CSS 변수 ── */
     :root {
@@ -38,69 +41,21 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* ── 헤더 ── */
-    .header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      height: 56px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-back {
-      font-size: 12px;
-      color: var(--text-sub);
-      padding: 4px 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .header-back:hover { background: var(--bg); }
-    .header-brand {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      color: var(--text-sub);
-    }
-    .header-divider { width: 1px; height: 18px; background: var(--border); }
-    .header-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .header-badge {
-      font-size: 11px;
-      background: var(--olive-lt);
-      color: var(--olive);
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-weight: 600;
-    }
-    .header-right {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .header-meta {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-    .header-chat {
-      font-size: 11px;
-      color: var(--olive);
-      border: 1px solid var(--olive-lt);
-      padding: 3px 9px;
-      border-radius: 20px;
-    }
-    .header-chat:hover { background: var(--olive-lt); }
+    /* ── 상단 바 (클래스 홈과 같은 위치·모양) ── */
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid #E7DCC8; gap:12px; flex-wrap:wrap; }
+    .tb-left { display:flex; align-items:center; gap:8px; }
+    .pill { display:inline-flex; align-items:center; gap:4px; font-size:13px; color:var(--text); background:var(--card); border:1px solid #E7DCC8; border-radius:20px; padding:5px 13px; transition:.12s; }
+    .pill:hover { border-color:var(--olive); color:var(--olive); }
+    .tb-right { display:flex; align-items:center; gap:7px; font-size:12px; color:#9A8F7C; text-align:right; }
+    .tb-sep { color:#CFC5B2; }
+    .updated { font-family:"DM Mono",monospace; font-size:12px; color:#9A8F7C; }
+    .hero { padding:30px 0 8px; margin-bottom:22px; }
+    .hero h1 { font-family:Hahmlet,"Gowun Batang","Noto Serif KR",serif; font-weight:700; font-size:40px; letter-spacing:-.02em; line-height:1.3; }
+    .hero .lead { margin-top:8px; color:var(--text-sub); font-size:15px; }
+    @media (max-width:520px) { .hero h1 { font-size:30px; } .topbar { align-items:flex-start; } .tb-right { flex-direction:column; align-items:flex-end; gap:2px; } .tb-sep { display:none; } }
 
     /* ── 본문 ── */
-    .main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+    .main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 
     /* ── 섹션 타이틀 ── */
     .section-title {
@@ -341,28 +296,23 @@
     }
     @media (max-width: 420px) {
       .tools-grid { grid-template-columns: 1fr; }
-      .header-brand { display: none; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── 헤더 ── -->
-<header class="header">
-  <a href="index.html" class="header-back">← 메인홈</a>
-  <span class="header-brand">ARCHIVEAT</span>
-  <div class="header-divider"></div>
-  <span class="header-title">쿠킹박스</span>
-  <span class="header-badge">운영홈</span>
-  <div class="header-right">
-    <span class="header-meta" id="ver-display">v1 · 2026-12-01</span>
-    <a href="https://claude.ai/chat/b2af5db1-b467-45ff-83c1-f2e717f63cdd"
-       target="_blank" class="header-chat">💬 작업창</a>
-  </div>
-</header>
-
 <!-- ── 본문 ── -->
 <main class="main">
+
+  <!-- 상단 바 -->
+  <div class="topbar">
+    <div class="tb-left">
+      <a class="pill" href="index.html">← 공공의주방 홈</a>
+      <a class="pill" href="https://claude.ai/chat/b2af5db1-b467-45ff-83c1-f2e717f63cdd" target="_blank" rel="noopener">💬 작업 대화</a>
+    </div>
+    <div class="tb-right"><span class="crumb">AI 워크스페이스 › 쿠킹박스</span><span class="tb-sep">|</span><span class="updated" id="upd"></span></div>
+  </div>
+  <header class="hero"><h1>쿠킹박스 홈</h1><p class="lead">4개 마스터와 발주·패킹을 관리합니다.</p></header>
 
   <!-- 요약 지표 -->
   <div class="section-title">현황 요약</div>
@@ -519,9 +469,8 @@
   // 버전·날짜 메타 → 화면 반영
   const v = document.querySelector('meta[name="version"]')?.content || '';
   const u = document.querySelector('meta[name="updated"]')?.content || '';
-  const verStr = `v${v} · ${u}`;
-  document.getElementById('ver-display').textContent = verStr;
-  document.getElementById('ver-foot').textContent = `v${v}`;
+  document.getElementById('upd').textContent = '업데이트 ' + u + ' · ' + v;
+  document.getElementById('ver-foot').textContent = v;
 </script>
 
 </body>
